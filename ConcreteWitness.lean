@@ -4,7 +4,7 @@ namespace Davies.Machine
 
 variable {l m n k : ℕ}
 
-/-- Zero-based form of the two generators given in Davies, Section 3.
+/-- Zero-based generators of Krawetz, Section 3.3.2. The optional swap depends on the right cycle length.
 The output palettes have size t and k-t. -/
 def daviesWitness (e : Fin l ⊕ Fin m ≃ Fin n) (hl : 2 ≤ l) (hm : l < m)
     (hk : 3 ≤ k) (hkn : k < l+m) : Machine (Fin n) (Fin k) where
@@ -14,8 +14,8 @@ def daviesWitness (e : Fin l ⊕ Fin m ≃ Fin n) (hl : 2 ≤ l) (hm : l < m)
     | false, .inr j => .inr (shift j 1)
     | true, .inl i =>
       if i.val = 0 then .inr ⟨0,by omega⟩
-      else if h : l % 2 = 1 ∧ i.val = 1 then .inl ⟨2,by omega⟩
-      else if l % 2 = 1 ∧ i.val = 2 then .inl ⟨1,by omega⟩
+      else if h : 2 < l ∧ m % 2 = 1 ∧ i.val = 1 then .inl ⟨2,by omega⟩
+      else if 2 < l ∧ m % 2 = 1 ∧ i.val = 2 then .inl ⟨1,by omega⟩
       else .inl i
     | true, .inr j => if j.val+1=m then .inl ⟨0,by omega⟩ else .inr j)
   out q :=
