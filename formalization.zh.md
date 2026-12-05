@@ -14,9 +14,11 @@
 
 ## 证明依赖
 
+孤立点图的比较已对所有 $k\ge5,\ x\ge63$ 完成形式化。[GroupCounting.lean](GroupCounting.lean) 的 `gain_decomposition` 将两张图的真实着色数之差按公共子图的总用色数精确分组。[PaletteGroups.lean](PaletteGroups.lean) 的 `large_group_gain` 由方差界和左右对称性证明六色及以上各组的总盈余下界，亦包括空组。[IsolatedLarge.lean](IsolatedLarge.lean) 证明六色组足以支付所有较小组的损失；其中 `isolated_large` 只使用 Lean 的标准公理，`isolated_count` 将它与已有的小调色板证书合并。最后，`Davies.exceptional_bounds` 将两张例外图各自的纯置换补回项计入，直接比较所得上界与 `constructionSize`。
+
 从 `optimal_iff_cardinal` 推出最终结论仍需要两个全称论证。
 
-1. 对上界，还要完成碰撞边轨道到圈或完全二部图并的分类和计数、平衡分拆及各类缺额的比较、小规模整数核验与分类的衔接。孤立点图在 $k\ge40$ 时还要按总用色数计数，把已有的矩估计与实际延拓差连接，并证明小调色板损失被六色组覆盖。
+1. 对上界，还要完成碰撞边轨道到圈或完全二部图并的分类和计数、平衡分拆及普通情形的缺额比较、小规模整数核验与分类的衔接。两种例外图的数值比较已完成，仍需把分类得到的具体图和置换阶界接入。
 2. 对下界，还要给出 Davies 的具体二生成元和输出映射，证明可达性、轨道覆盖和纯置换补回数，再接上合适的互素分拆。`witness_minimal` 与 `witness_count` 给出这些性质的后果，不能替代具体构造。
 
 Python 核验与纸笔引理未作为 Lean 公理导入。有限计算使用 `native_decide`，依赖 Lean 原生编译器；相应定理的 `#print axioms` 输出列出其计算依赖。数学归纳、有限集重排、单射以及分部求和在 Lean 内证明。仓库根目录的 `lake build` 构建目前列出的所有模块。
