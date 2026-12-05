@@ -12,10 +12,10 @@ private theorem shift_comp {a : ℕ} (i : Fin a) (p q : ℕ) :
   apply Fin.ext
   simp [shift,Nat.mod_add_mod,Nat.add_assoc]
 
-private theorem shift_mod {a : ℕ} (i : Fin a) {p q : ℕ} (h : Nat.ModEq a p q) :
+theorem shift_mod {a : ℕ} (i : Fin a) {p q : ℕ} (h : Nat.ModEq a p q) :
     shift i p = shift i q := Fin.ext ((Nat.ModEq.refl i.val).add h)
 
-private theorem shift_onto {a : ℕ} (j : ℕ) (u : Fin a) : ∃ i, shift i j = u := by
+theorem shift_onto {a : ℕ} (j : ℕ) (u : Fin a) : ∃ i, shift i j = u := by
   have ha : 0 < a := Nat.zero_lt_of_lt u.isLt
   let r := j%a
   have hr : r < a := Nat.mod_lt _ ha
@@ -31,7 +31,7 @@ structure CycleCoordinates {n k : ℕ} (M : Machine (Fin n) (Fin k)) (p : Bool) 
 
 variable {n k a b : ℕ} {p : Bool} {M : Machine (Fin n) (Fin k)}
 
-private theorem iter {d : ℕ} (v : Fin d → Fin n)
+theorem iter {d : ℕ} (v : Fin d → Fin n)
     (step : ∀ i, M.step p (v i) = v (shift i 1)) (i : Fin d) (j : ℕ) :
     M.run (v i) (List.replicate j p) = v (shift i j) := by
   induction j generalizing i with
