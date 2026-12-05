@@ -38,7 +38,18 @@
 
 ### 最终定理的剩余义务
 
-一般上界仍须处理同循环碰撞，以及碰撞循环外尚有状态时的图计数与置换阶。其余普通分支的缺额比较、有限参数核验与机器分类的衔接也待形式化。单孤立点图的数值比较已完成，机器接口待接通。
+设一个字母为置换 $\pi$，另一个合并 $u\ne v$。碰撞图的边是 $\{\pi^i u,\pi^i v\}$。对任意 $k>0$，两类轨道的正常着色数如下。
+
+| 碰撞点的位置 | 参数 | 正常着色数 |
+| --- | --- | --- |
+| 同一长度 $a$ 的循环，沿循环相距 $d$ 步 | $g=\gcd(a,d),\ t=a/g,\ h=n-a$ | $k^h((k-1)^t+(-1)^t(k-1))^g$ |
+| 长度分别为 $a,b$ 的两个循环 | $g=\gcd(a,b),\ h=n-a-b$ | $k^h F_k(a/g,b/g)^g$ |
+
+同循环时，步长 $d$ 把循环分成 $g$ 个分量。$t=2$ 的每个分量是一条边，公式仍成立。跨循环时，每个分量是一个完全二部图。其余 $h$ 个状态都是碰撞图的孤立点，各自可自由着色。轨道与着色之间的对应见 [CollisionClassification](CollisionClassification.lean)、[RingComponents](RingComponents.lean) 和 [RingCounting](RingCounting.lean)。
+
+孤立点在纯置换词中仍可运动。令 $r$ 为 $\pi$ 限制在这 $h$ 点上的阶，则整个置换的阶在两行中分别为 $\operatorname{lcm}(a,r)$ 和 $\operatorname{lcm}(a,b,r)$。[CollisionOrder](CollisionOrder.lean) 证明这两个等式。[MixedBound](MixedBound.lean) 用 $h$ 的整数分拆各部分乘积的最大值控制 $r$，约定空分拆的乘积为一。用 $k^n$ 减去表中计数，再加上纯置换词可补回的着色数上界，即得机器上界。三色跨循环且 $g=1,\ h\le1$ 时，补回量至多为 $\max(a,b)$。[SmallOutside](SmallOutside.lean) 还将单孤立点例外图的比较接入具体机器。
+
+[UpperInterface](UpperInterface.lean) 的 `optimal_of_numerical_upper` 证明，对 $7\le n,\ 3\le k<n$，给定 `NumericalUpper n k` 即得 `Optimal n k`。该前提只有四组整数不等式，分别对应双置换、双奇异字母、同循环碰撞、跨循环碰撞；其中双奇异字母的统一上界见 [SingularPair](SingularPair.lean)。下一项义务是在整个参数域内构造 `NumericalUpper n k` 的证明。原稿中的数值比较和有限区间 Python 核验尚未全部转写为 Lean 证明。
 
 ### 生成元的奇偶条件
 

@@ -103,7 +103,7 @@ private theorem rotation_reflects (c : CycleCoordinates M p a b) (i : Fin a) (j 
   obtain ⟨t',e₂⟩ := shift_onto j.val t
   simpa [rotation,e₁,e₂] using (Finset.mem_filter.mp h).2 r' t'
 
-private theorem mono_three {α β : Type} (L : α → Fin 3) (R : β → Fin 3) (u : α) (v : β)
+theorem mono_three {α β : Type} (L : α → Fin 3) (R : β → Fin 3) (u : α) (v : β)
     (sep : ∀ i j, L i ≠ R j) : (∀ i, L i = L u) ∨ (∀ j, R j = R v) := by
   classical
   by_contra! h
