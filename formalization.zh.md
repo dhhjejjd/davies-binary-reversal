@@ -1,0 +1,22 @@
+# Lean 形式化进度
+
+最终目标是对任意自然数 $n,k$，从 $7\le n$、$3\le k<n$ 推出 `Davies.Optimal n k`。该命题在 [Reversal.lean](Reversal.lean) 定义，同时要求任意合格机器的反转具有指定上界、且至少一台合格机器的反转精确达到该界。合格机器使用二元字母表、具有可达的 $n$ 个状态、输出满射到 $k$ 个颜色，其原函数的最小机器大小为 $n$。目前工程没有上述全称定理的 Lean 证明。
+
+| 文件 | 已编译的结论 |
+| --- | --- |
+| [Reversal.lean](Reversal.lean) | 从读词语义构造反转机器，证明其正确性，并将可达输出函数轨道单射到任何反转实现的状态类型。 |
+| [OrbitCard.lean](OrbitCard.lean) | `exact_reverse_size` 把轨道的实际有限基数确定为反转函数的最小状态数。`optimal_iff_cardinal` 双向归约到轨道上界和达到该界的见证。证明双置换、双奇异和混合生成元的三种初步上界。混合上界中，置换补回项是置换在有限对称群中的阶。 |
+| [Witness.lean](Witness.lean) | 若轨道覆盖两侧共享颜色的所有映射，则任意两个不同状态都可区分；在可达性与分区大小假设下推出原机最小。若另已知正常着色部分的轨道大小 $G$，则轨道大小精确等于 $k^n-F_k(l,m)+G$。 |
+| [Bipartite.lean](Bipartite.lean)、[TwoBlocks.lean](TwoBlocks.lean) | 证明目标公式使用的可执行计数等于两侧异色的函数对的基数。由着色单射得到 `two_block_count`，对全部 $k$ 和 $s\ge1$ 成立。 |
+| [Surjections.lean](Surjections.lean) | 满射递推的值等于真正的满射函数集基数。按左侧实际调色板分拆，得到 `bipartite_palette_sum`，将图计数接到满射求和式。 |
+| [PaletteMoments.lean](PaletteMoments.lean) | 满射序列的交叉乘积不等式，二项权重的中心二阶矩，以及乘上两侧满射权重后的 `palette_variance`。另有对称延拓恒等式和给定矩约束后的组内盈余不等式。 |
+| [PaletteCertificate.lean](PaletteCertificate.lean)、[SmallPalette.lean](SmallPalette.lean) | 分部求和与后缀非负证书。`isolated_small` 对全部 $5\le k<40$、$x\ge63$，直接证明 $F_k(x,x+4)\le kF_k(x+1,x+2)$。该定理从真实的二部图计数出发，经过满射展开、同底数归组和分部求和；指数 $x$ 无上界。 |
+
+## 证明依赖
+
+从 `optimal_iff_cardinal` 推出最终结论仍需要两个全称论证。
+
+1. 对上界，还要完成碰撞边轨道到圈或完全二部图并的分类和计数、平衡分拆及各类缺额的比较、小规模整数核验与分类的衔接。孤立点图在 $k\ge40$ 时还要按总用色数计数，把已有的矩估计与实际延拓差连接，并证明小调色板损失被六色组覆盖。
+2. 对下界，还要给出 Davies 的具体二生成元和输出映射，证明可达性、轨道覆盖和纯置换补回数，再接上合适的互素分拆。`witness_minimal` 与 `witness_count` 给出这些性质的后果，不能替代具体构造。
+
+Python 核验与纸笔引理未作为 Lean 公理导入。有限计算使用 `native_decide`，依赖 Lean 原生编译器；相应定理的 `#print axioms` 输出列出其计算依赖。数学归纳、有限集重排、单射以及分部求和在 Lean 内证明。仓库根目录的 `lake build` 构建目前列出的所有模块。
