@@ -4,7 +4,7 @@ import Mathlib.Tactic.LinearCombination
 
 namespace Davies.Palette
 
-private def choices (k x : ℕ) (f : ℕ → ℚ) :=
+def choices (k x : ℕ) (f : ℕ → ℚ) :=
   ∑ i ∈ Finset.range (k+1), (k.choose i : ℚ)*ontoWords x i*f i
 
 private theorem add_point (k x : ℕ) (f : ℕ → ℚ) :
@@ -31,7 +31,7 @@ private theorem add_point (k x : ℕ) (f : ℕ → ℚ) :
   rw [rhs,Finset.sum_range_succ' a,Finset.sum_range_succ b]
   simp [a,b]
 
-private theorem free (k x : ℕ) : choices k x (fun _ => 1) = (k:ℚ)^x := by
+theorem free (k x : ℕ) : choices k x (fun _ => 1) = (k:ℚ)^x := by
   induction x with
   | zero =>
     simp [choices,ontoWords,mul_ite]
@@ -61,7 +61,7 @@ private theorem one_less (a x : ℕ) :
     push_cast
     linear_combination (ontoWords x j : ℚ)*c
 
-private theorem baseCount (k a b : ℕ) : (bipartiteCount k a b : ℚ) =
+theorem baseCount (k a b : ℕ) : (bipartiteCount k a b : ℚ) =
     choices k a (fun i => ((k-i:ℕ):ℚ)^b) := by
   rw [bipartite_palette_sum]
   unfold choices
@@ -69,7 +69,7 @@ private theorem baseCount (k a b : ℕ) : (bipartiteCount k a b : ℚ) =
   simp only [mul_assoc]
 
 -- The triangular change of variables (i,j) ↔ (l=i+j,i).
-private theorem triangle (k : ℕ) (f : ℕ → ℕ → ℚ) :
+theorem triangle (k : ℕ) (f : ℕ → ℕ → ℚ) :
     (∑ i ∈ Finset.range (k+1), ∑ j ∈ Finset.range (k-i+1), f i j) =
     ∑ l ∈ Finset.range (k+1), ∑ i ∈ Finset.range (l+1), f i (l-i) := by
   induction k with
