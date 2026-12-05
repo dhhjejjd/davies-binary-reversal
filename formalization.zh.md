@@ -1,6 +1,6 @@
-# Lean 形式化进度
+# Lean 形式化说明
 
-最终目标是对任意自然数 $n,k$，从 $7\le n$、$3\le k<n$ 推出 `Davies.Optimal n k`。该命题在 [Reversal.lean](Reversal.lean) 定义，同时要求任意合格机器的反转具有指定上界、且至少一台合格机器的反转精确达到该界。合格机器使用二元字母表、具有可达的 $n$ 个状态、输出满射到 $k$ 个颜色，其原函数的最小机器大小为 $n$。目前工程没有上述全称定理的 Lean 证明。
+[最终定理](CrossArithmetic.lean) `Davies.optimal` 对任意自然数 $n,k$，从 $7\le n$、$3\le k<n$ 推出 `Davies.Optimal n k`。该命题在 [Reversal.lean](Reversal.lean) 定义，同时要求任意合格机器的反转具有指定上界、且至少一台合格机器的反转精确达到该界。合格机器使用二元字母表、具有可达的 $n$ 个状态、输出满射到 $k$ 个颜色，其原函数的最小机器大小为 $n$。同文件的 `upper_bound` 将上界扩展到原机器含冗余状态的情形。
 
 | 文件 | 已编译的结论 |
 | --- | --- |
@@ -36,7 +36,7 @@
 4. 在每种情形下，用 $L$ 的幂共轭 $(c\ x)$ 即得全部左侧相邻换位。用 $R$ 的幂共轭同一换位，因 $R$ 固定 $x$，可用换位把每个右侧点与 $x$ 相连。两组换位连通整个 $S$，故实现全部置换。
 5. 词 $\beta^2$ 在 $S$ 上把 $c$ 送到右首点并固定其他状态。共轭给出任意指定的单点合并；逐个原像类合并，再置换各类代表，即可实现任意 $S\to S$。[WitnessNormalization.lean](WitnessNormalization.lean) 将这一结论接到跨侧合并与遗漏点的条件。[GeneratedWitness.lean](GeneratedWitness.lean) 分别给出全变换幺半群、`WitnessGeneration` 和无条件下界。
 
-### 最终定理的剩余义务
+### 任意机器的上界
 
 设一个字母为置换 $\pi$，另一个合并 $u\ne v$。碰撞图的边是 $\{\pi^i u,\pi^i v\}$。对任意 $k>0$，两类轨道的正常着色数如下。
 
@@ -49,7 +49,7 @@
 
 孤立点在纯置换词中仍可运动。令 $r$ 为 $\pi$ 限制在这 $h$ 点上的阶，则整个置换的阶在两行中分别为 $\operatorname{lcm}(a,r)$ 和 $\operatorname{lcm}(a,b,r)$。[CollisionOrder](CollisionOrder.lean) 证明这两个等式。[MixedBound](MixedBound.lean) 用 $h$ 的整数分拆各部分乘积的最大值控制 $r$，约定空分拆的乘积为一。用 $k^n$ 减去表中计数，再加上纯置换词可补回的着色数上界，即得机器上界。三色跨循环且 $g=1,\ h\le1$ 时，补回量至多为 $\max(a,b)$。[SmallOutside](SmallOutside.lean) 还将单孤立点例外图的比较接入具体机器。
 
-[UpperInterface](UpperInterface.lean) 的 `optimal_of_numerical_upper` 证明，对 $7\le n,\ 3\le k<n$，给定 `NumericalUpper n k` 即得 `Optimal n k`。该前提只有四组整数不等式，分别对应双置换、双奇异字母、同循环碰撞、跨循环碰撞；其中双奇异字母的统一上界见 [SingularPair](SingularPair.lean)。下一项义务是在整个参数域内构造 `NumericalUpper n k` 的证明。原稿中的数值比较和有限区间 Python 核验尚未全部转写为 Lean 证明。
+[UpperInterface](UpperInterface.lean) 的 `optimal_of_numerical_upper` 证明，对 $7\le n,\ 3\le k<n$，给定 `NumericalUpper n k` 即得 `Optimal n k`。该前提只有四组整数不等式，分别对应双置换、双奇异字母、同循环碰撞、跨循环碰撞；其中双奇异字母的统一上界见 [SingularPair](SingularPair.lean)。[同循环算术](CycleArithmetic.lean) 证明前三组比较。[跨循环算术](CrossArithmetic.lean) 证明第四组，并构造无附加前提的 `numerical_upper`。各分支的整数界、归纳基和计算证书的范围见[四组算术上界](arithmetic.zh.md)。
 
 ### 生成元的奇偶条件
 

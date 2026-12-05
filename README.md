@@ -11,20 +11,20 @@ $$D(n,k)=k^n-F_k(L,M)+
 
 [补充证明](extensions.zh.md) 排除了两个不相交的 $K_{s,s+1}$。[孤立点图的证明](isolated-vertex.zh.md) 给出 $kF_k(x+1,x+2)\ge F_k(x,x+4)$（任意 $k\ge5,x\ge63$），排除最后一类图。三部分合起来得到 $R(n,k)=D(n,k)$，适用于所有 $n\ge7,\ 3\le k<n$。
 
-Lean 已对全部上述参数证明达到 $D(n,k)$ 的见证存在，具体定理为 [attained_lower_bound](GeneratedWitness.lean)。[一般上界接口](UpperInterface.lean) 已将任意机器的分类接到最终定理。完整的 Lean 证明仍须在全部参数上验证该接口的四组整数不等式。
+[最终定理](CrossArithmetic.lean) `Davies.optimal` 对每一组 $n\ge7,\ 3\le k<n$ 证明上述等式。`Davies.upper_bound` 给出任意可达且输出满射的二元机器的上界，允许原机器有冗余状态。[见证定理](GeneratedWitness.lean) 给出达到该值的最小机器。[四组算术上界](arithmetic.zh.md) 记录同循环、双置换、双奇异与跨循环情形如何合并。
 
 ## 复核
 
 在仓库根目录运行：
 
 ```sh
+lake build
+python check_arithmetic.py
 python verify.py
 python check_components.py
-lean TwoBlocks.lean
 python palette_certificate.py
-lean PaletteCertificate.lean
 ```
 
-Python 程序仅使用标准库。前两个分别检查 7,744 组参数下的 18,485,237 条分类不等式，以及 24,328 次小图计数（去重后 1,510 项）。第三个检查五至三十九色的 5,123 个分部求和证书。
+Python 程序仅使用标准库。[算术证书复核](check_arithmetic.py) 通过前向差分、两侧颜色类的集合分拆独立复核四个多项式初值、372 组小状态数参数和 1,920 组单孤立点参数。其余三个程序依次复核原稿的 18,485,237 条分类不等式、24,328 次小图计数，以及五至三十九色的 5,123 个分部求和证书。
 
-Lean 工程使用 Lean 4.33.1 和固定版本的 mathlib。首次构建可运行 `lake exe cache get` 获取 mathlib 的编译缓存，然后运行 `lake build`。已形式化的定理、计算证书的信任范围和最终定理的缺口见[形式化进度](formalization.zh.md)。本文为未经独立同行评审的研究证明稿。
+Lean 工程使用 Lean 4.33.1 和固定版本的 mathlib。首次构建可运行 `lake exe cache get` 获取 mathlib 的编译缓存，然后运行 `lake build`。定理的依赖关系与有限计算使用的信任假设见[形式化说明](formalization.zh.md)。本文为未经独立同行评审的研究证明稿。

@@ -110,12 +110,12 @@ theorem bipartite_balance (k n a l : ℕ) (ha : a ≤ l) (hl : 2*l ≤ n) :
 
 #print axioms bipartite_balance
 
-private theorem one_color (x : ℕ) : ontoWords (x+1) 1 = 1 := by
+theorem one_color (x : ℕ) : ontoWords (x+1) 1 = 1 := by
   induction x with
   | zero => rfl
   | succ x ih => change 1*(0+ontoWords (x+1) 1)=1; omega
 
-private theorem two_colors (x : ℕ) : ontoWords (x+1) 2 + 2 = 2^(x+1) := by
+theorem two_colors (x : ℕ) : ontoWords (x+1) 2 + 2 = 2^(x+1) := by
   induction x with
   | zero => rfl
   | succ x ih =>

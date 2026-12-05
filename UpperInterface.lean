@@ -1,6 +1,7 @@
 import SmallOutside
 import SingularPair
 import GeneratedWitness
+import CycleArithmetic
 
 namespace Davies
 open Machine Function Equiv.Perm
@@ -65,12 +66,10 @@ private theorem mixed_of_numerical {n k : ℕ} (M : Machine (Fin n) (Fin k))
       exact three_small_outside π eq u v same cop small merge
     next => exact bound
 
-theorem optimal_of_numerical_upper {n k : ℕ} (hn : 7≤n) (hk : 3≤k) (hkn : k<n)
-    (bounds : NumericalUpper n k) : Optimal n k := by
+theorem orbit_upper_of_numerical {n k : ℕ} (hn : 7≤n) (hk : 3≤k)
+    (bounds : NumericalUpper n k) (M : Machine (Fin n) (Fin k)) (hout : Surjective M.out) :
+    M.reachableColors.card ≤ constructionSize n k := by
   classical
-  refine ⟨?_,attained_lower_bound hn hk hkn⟩
-  intro M eligible
-  refine ⟨M.reachableColors.card,?_,(M.exact_reverse_size eligible.1).1⟩
   have classify (p : Bool) : Injective (M.step p) ∨ ¬Injective (M.step p) := Classical.em _
   rcases classify false with left | left <;> rcases classify true with right | right
   · cases k with
@@ -80,7 +79,7 @@ theorem optimal_of_numerical_upper {n k : ℕ} (hn : 7≤n) (hk : 3≤k) (hkn : 
         cases p
         · exact (Finite.injective_iff_bijective.mp left).2
         · exact (Finite.injective_iff_bijective.mp right).2
-      exact (permutation_pair_bound M sur eligible.2.1).trans (by simpa using bounds.permutations)
+      exact (permutation_pair_bound M sur hout).trans (by simpa using bounds.permutations)
   · exact mixed_of_numerical M bounds (by omega) false (Finite.injective_iff_bijective.mp left) right
   · exact mixed_of_numerical M bounds (by omega) true (Finite.injective_iff_bijective.mp right) left
   · cases k with
@@ -89,5 +88,20 @@ theorem optimal_of_numerical_upper {n k : ℕ} (hn : 7≤n) (hk : 3≤k) (hkn : 
       have sing (p : Bool) : ¬Injective (M.step p) := by cases p <;> assumption
       exact (both_singular_bound M (by omega) sing).trans (by simpa using bounds.singular)
 
+theorem optimal_of_numerical_upper {n k : ℕ} (hn : 7≤n) (hk : 3≤k) (hkn : k<n)
+    (bounds : NumericalUpper n k) : Optimal n k := by
+  refine ⟨?_,attained_lower_bound hn hk hkn⟩
+  intro M eligible
+  exact ⟨M.reachableColors.card,orbit_upper_of_numerical hn hk bounds M eligible.2.1,
+    (M.exact_reverse_size eligible.1).1⟩
+
+/-- Reduction to a single numerical premise. -/
+theorem optimal_of_cross_upper {n k : ℕ} (hn : 7≤n) (hk : 3≤k) (hkn : k<n)
+    (cross : ∀ a b, 0<a → a≤b → a+b≤n → crossUpper n k a b ≤ constructionSize n k) :
+    Optimal n k := by
+  obtain ⟨same,permutations,singular⟩ := CycleArithmetic.ordinary_bounds n k hn hk hkn
+  exact optimal_of_numerical_upper hn hk hkn ⟨permutations,singular,same,cross⟩
+
+#print axioms optimal_of_cross_upper
 #print axioms optimal_of_numerical_upper
 end Davies

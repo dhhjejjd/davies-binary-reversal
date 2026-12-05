@@ -7,7 +7,7 @@ namespace Davies.Palette
 def choices (k x : ℕ) (f : ℕ → ℚ) :=
   ∑ i ∈ Finset.range (k+1), (k.choose i : ℚ)*ontoWords x i*f i
 
-private theorem add_point (k x : ℕ) (f : ℕ → ℚ) :
+theorem add_point (k x : ℕ) (f : ℕ → ℚ) :
     choices k (x+1) f = choices k x (fun i => i*f i + ((k-i:ℕ):ℚ)*f (i+1)) := by
   let a (i : ℕ) : ℚ := k.choose i * (ontoWords x i : ℚ) * i * f i
   let b (i : ℕ) : ℚ := k.choose i * (ontoWords x i : ℚ) * (k-i : ℕ) * f (i+1)
