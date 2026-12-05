@@ -164,12 +164,11 @@ private theorem all_maps_of_perms_and_merge {D : Type} [Fintype D] [DecidableEq 
 def PermutesComplement (A : Machine (Fin n) (Fin k)) (hole : Fin n) :=
   ∀ P : Equiv.Perm {q // q ≠ hole}, ∃ w, ∀ q, A.run q.val w = (P q).val
 
-theorem davies_generation_of_permutations (e : Fin l ⊕ Fin m ≃ Fin n)
-    (hl : 2 ≤ l) (hm : l < m) (hk : 3 ≤ k) (hkn : k < l+m) (hc : Nat.Coprime l m)
+theorem davies_full_of_permutations (e : Fin l ⊕ Fin m ≃ Fin n)
+    (hl : 2 ≤ l) (hm : l < m) (hk : 3 ≤ k) (hkn : k < l+m)
     (perms : PermutesComplement (daviesWitness e hl hm hk hkn) (e (.inr ⟨m-1,by omega⟩))) :
-    GeneratesCrossMaps (daviesWitness e hl hm hk hkn) e := by
+    FullOnComplement (daviesWitness e hl hm hk hkn) (e (.inr ⟨m-1,by omega⟩)) := by
   classical
-  apply davies_generation_of_complement e hl hm hk hkn hc
   let A := daviesWitness e hl hm hk hkn
   let h : Fin m := ⟨m-1,by omega⟩
   let D := {q : Fin n // q ≠ e (.inr h)}
@@ -203,6 +202,14 @@ theorem davies_generation_of_permutations (e : Fin l ⊕ Fin m ≃ Fin n)
       have short : j.val+1 ≠ m := by
         intro eq; apply miss; congr 2; apply Fin.ext; dsimp [h]; omega
       simp [A,run,daviesWitness,D,u,v,short]
+
+theorem davies_generation_of_permutations (e : Fin l ⊕ Fin m ≃ Fin n)
+    (hl : 2 ≤ l) (hm : l < m) (hk : 3 ≤ k) (hkn : k < l+m) (hc : Nat.Coprime l m)
+    (perms : PermutesComplement (daviesWitness e hl hm hk hkn) (e (.inr ⟨m-1,by omega⟩))) :
+    GeneratesCrossMaps (daviesWitness e hl hm hk hkn) e := by
+  classical
+  apply davies_generation_of_complement e hl hm hk hkn hc
+  exact davies_full_of_permutations e hl hm hk hkn perms
 
 /-- Realizing all cross maps also realizes each permutation on the punctured state set. -/
 theorem davies_generation_iff_permutations (e : Fin l ⊕ Fin m ≃ Fin n)

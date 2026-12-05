@@ -11,6 +11,8 @@ $$D(n,k)=k^n-F_k(L,M)+
 
 [补充证明](extensions.zh.md) 排除了两个不相交的 $K_{s,s+1}$。[孤立点图的证明](isolated-vertex.zh.md) 给出 $kF_k(x+1,x+2)\ge F_k(x,x+4)$（任意 $k\ge5,x\ge63$），排除最后一类图。三部分合起来得到 $R(n,k)=D(n,k)$，适用于所有 $n\ge7,\ 3\le k<n$。
 
+Lean 已对全部上述参数证明达到 $D(n,k)$ 的见证存在，具体定理为 [attained_lower_bound](GeneratedWitness.lean)。任意机器上界的端到端形式化仍在进行。
+
 ## 复核
 
 在仓库根目录运行：
