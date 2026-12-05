@@ -65,10 +65,13 @@ theorem base (x n l : ℕ) (h : check n l=true) :
   simp only [val_power,val_plus,val_times,val,mul_zero,add_zero,mul_one] at b
   convert b using 1 <;> ring
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 8000000 in
 theorem four_bases (x n l : ℕ)
     (cases : (n=31 ∧ l=15) ∨ (n=32 ∧ l=15) ∨ (n=33 ∧ l=16) ∨ (n=34 ∧ l=15)) :
     ((x+3)*(x+2)*((x+2)*(x+1)+1)^(l-1)*(x+2)^(n-2*l)+3^((n+1)/2))^3
       ≤ ((x+1)*(x+2)*(x+3))^n := by
-  apply base
-  rcases cases with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> native_decide
+  rcases cases with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+    norm_num1 <;> ring_nf <;> omega
+#print axioms four_bases
 end Davies.CycleCertificate

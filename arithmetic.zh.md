@@ -18,7 +18,7 @@ $$F\le A(n)=kv\,q^{L-1}v^{n-2L}.$$
 
 $$[A(n)+J(n)]^3\le B^n\qquad(n\ge31).$$
 
-初值为 $n=31,32,33,34$。将 $x=k-3$ 代入，两边均为 $x$ 的多项式。四对多项式的系数逐项比较成立，Horner 求值把系数比较转成对所有自然数 $x$ 的不等式。递推时 $L(n+4)=L(n)+2$，故 $A(n+4)=q^2 A(n)$，而 $J(n+4)=9J(n)$。利用 $9\le q^2$ 与 $q^3\le B^2$ 即得下一步。[系数证书](CycleCertificate.lean)
+初值为 $n=31,32,33,34$。将 $x=k-3$ 代入，两边均为 $x$ 的多项式。四对多项式正规化后，系数逐项比较成立，因而覆盖所有自然数 $x$。递推时 $L(n+4)=L(n)+2$，故 $A(n+4)=q^2 A(n)$，而 $J(n+4)=9J(n)$。利用 $9\le q^2$ 与 $q^3\le B^2$ 即得下一步。[系数证书](CycleCertificate.lean)
 
 于是 $F+J(n)\le P$，也有 $F+J(n)\le v^n$。第一式吸收同循环补回项；第二式给出双置换上界，并由 $v^2 k^{n-2}\ge v^n$ 及 $J(n)\ge1$ 吸收双奇异字母的补回项。对 $7\le n\le30$，Lean 直接核验这三组整数不等式，按满射公式计算 $F$，同循环补回项上取 $aJ(n-a)$。这是证明中的有界部分。[前三组算术上界](CycleArithmetic.lean)
 
@@ -46,4 +46,4 @@ $$F+abH(h)\le k^hT.$$
 
 `Davies.numerical_upper` 提供全部四个字段。`Davies.upper_bound` 对任意可达、输出满射的二元机器给出反转最小状态数的上界，即使原机器有冗余状态也适用。`Davies.optimal` 再合并达到该值的最小见证。[最终定理](CrossArithmetic.lean) · [达到下界的见证](GeneratedWitness.lean)
 
-运行 `lake build` 可复核整个工程。最终定理的 `#print axioms` 包含 Lean 的三项标准公理以及九项 `native_decide` 计算依赖：四个多项式初值、一个小状态数证书、一个小尺寸单孤立点证书和三项原有的小调色板证书。有限计算信任 Lean 原生编译器。[独立复核程序](check_arithmetic.py) 用二项式基底的前向差分核验四个多项式初值，并从两侧颜色类的集合分拆计算有限区间中的完全二部图计数。
+运行 `lake build` 可复核整个工程。最终定理的传递公理依赖为 `propext`、`Classical.choice` 和 `Quot.sound`。九项有限计算和原题量词的逐项核对见[内核审查](audit.zh.md)。[独立复核程序](check_arithmetic.py) 用二项式基底的前向差分核验四个多项式初值，并从两侧颜色类的集合分拆计算有限区间中的完全二部图计数。

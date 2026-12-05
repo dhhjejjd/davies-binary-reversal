@@ -1,5 +1,6 @@
 import MixedBound
 import CycleCertificate
+import KernelCounts
 import Balance
 import GroupCounting
 
@@ -196,21 +197,22 @@ private theorem cube_lower (x n a t : ℕ) (ht : 2≤t) (dvd : t∣a) (han : a�
     _ ≤ ((x+3)^3)^(n-a)*(cycleColorings (x+3) t^3)^(a/t) := Nat.mul_le_mul free active
     _ = _ := by simp only [mul_pow,← pow_mul,Nat.mul_comm 3]
 
-private def fastSize (n k : ℕ) := k^n -
-  (∑ i ∈ Finset.range (k+1), k.choose i *
-    (ontoWords (leftPart n) i * (k-i)^(n-leftPart n))) +
+private def fastSize (n k : ℕ) := k^n - KernelCounts.count k (leftPart n) (n-leftPart n) +
   (if k=3 then n-leftPart n else leftPart n*(n-leftPart n))
 
-private theorem fast_eq (n k : ℕ) : fastSize n k=constructionSize n k := by
-  simp only [constructionSize,fastSize,bipartite_palette_sum]
+private theorem fast_eq (n k : ℕ) (hn : n<31) (hk : k<n) : fastSize n k=constructionSize n k := by
+  have hl : leftPart n<64 := by unfold leftPart; split_ifs <;> omega
+  simp only [constructionSize,fastSize,KernelCounts.count_eq k _ _ (by omega) hl]
 
 private def smallCheck (n k : ℕ) := let target := fastSize n k
   decide (k^n-(k-1)^n ≤ target ∧ k^n-(k-1)^2*k^(n-2)+1 ≤ target) &&
   (List.range (n+1)).all fun a => (List.range (a+1)).all fun t =>
     decide (2≤t ∧ t∣a → k^n-k^(n-a)*cycleColorings k t^(a/t)+a*reserve (n-a) ≤ target)
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 100000000 in
 private theorem smallCertificate : ∀ n k : Fin 31, 7≤n.val → 3≤k.val → k.val<n.val →
-    smallCheck n.val k.val=true := by native_decide
+    smallCheck n.val k.val=true := by decide +kernel
 
 /-- The first three arithmetic fields of NumericalUpper, on their full parameter domain. -/
 theorem ordinary_bounds (n k : ℕ) (hn : 7≤n) (hk : 3≤k) (hkn : k<n) :
@@ -222,7 +224,7 @@ theorem ordinary_bounds (n k : ℕ) (hn : 7≤n) (hk : 3≤k) (hkn : k<n) :
   · have c := smallCertificate ⟨n,small⟩ ⟨k,by omega⟩ hn hk hkn
     change smallCheck n k=true at c
     simp only [smallCheck,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,
-      List.mem_range,fast_eq] at c
+      List.mem_range,fast_eq n k small hkn] at c
     refine ⟨?_,c.1⟩
     intro a t ht dvd ha han
     have h := c.2 a (by omega) t (by have := Nat.le_of_dvd (by omega : 0<a) dvd; omega) ⟨ht,dvd⟩

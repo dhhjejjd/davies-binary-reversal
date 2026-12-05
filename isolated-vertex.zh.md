@@ -77,7 +77,7 @@ c_b=\sum_{\substack{1\le h\le i<k\\h(k-i)=b}}
 
 $$S_r=\sum_{b\ge r}c_b b^{63}$$
 
-均非负。这 5,123 个断言由 [Lean](PaletteCertificate.lean) 按上述定义逐项检验；[Python 实现](palette_certificate.py) 使用标准库二项式，并用直接计数交叉核对展开式。Lean 使用 `native_decide`，计算部分信任 Lean 原生编译器。对于任意 $y=x-63\ge0$，分部求和给出
+均非负。这 5,123 个断言由 [Lean](PaletteCertificate.lean) 按上述定义逐项检验；[Python 实现](palette_certificate.py) 使用标准库二项式，并用直接计数交叉核对展开式。该独立检查使用 `native_decide`。最终定理使用[内核核验的后缀差与终值](SmallPalette.lean)。对于任意 $y=x-63\ge0$，分部求和给出
 
 $$\sum_b c_b b^{63+y}=S_1+\sum_{r=2}^{\lfloor k^2/4\rfloor}S_r\big(r^y-(r-1)^y\big)\ge0.$$
 

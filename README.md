@@ -13,6 +13,8 @@ $$D(n,k)=k^n-F_k(L,M)+
 
 [最终定理](CrossArithmetic.lean) `Davies.optimal` 对每一组 $n\ge7,\ 3\le k<n$ 证明上述等式。`Davies.upper_bound` 给出任意可达且输出满射的二元机器的上界，允许原机器有冗余状态。[见证定理](GeneratedWitness.lean) 给出达到该值的最小机器。[四组算术上界](arithmetic.zh.md) 记录同循环、双置换、双奇异与跨循环情形如何合并。
 
+[原问题与内核审查](audit.zh.md) 核对推论 3 的分拆最大值与可达机器的量词。`#print axioms Davies.optimal` 仅列出 `propext`、`Classical.choice`、`Quot.sound`。
+
 ## 复核
 
 在仓库根目录运行：
